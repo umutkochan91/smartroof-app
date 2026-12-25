@@ -254,4 +254,183 @@
                         android:layout_height="wrap_content"
                         android:padding="8dp"
                         android:background="#E2E8F0"
-                        android:text="PIR Hareket Sensörü: Hareket Yok
+                        android:text="PIR Hareket Sensörü: Hareket Yok"
+                        android:textColor="#0F172A"
+                        android:layout_marginBottom="6dp" />
+
+                    <TextView
+                        android:id="@+id/tvSwitchStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:background="#E2E8F0"
+                        android:text="Limit Switch (X+/X-): Beklemede"
+                        android:textColor="#0F172A" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Anlık Durum Log Kaydı -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="12dp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Anlık Durum Log Kaydı"
+                            android:textStyle="bold"
+                            android:textColor="#0F172A"
+                            android:textSize="15sp" />
+
+                        <Button
+                            android:id="@+id/btnClearLog"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:text="Temizle"
+                            android:textSize="12sp"
+                            android:backgroundTint="#64748B"
+                            android:textColor="#FFFFFF" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvLog"
+                        android:layout_width="match_parent"
+                        android:layout_height="150dp"
+                        android:background="#0F172A"
+                        android:padding="8dp"
+                        android:textColor="#38BDF8"
+                        android:fontFamily="monospace"
+                        android:textSize="12sp"
+                        android:scrollbars="vertical"
+                        android:text="[Sistem] SmartRoof hazır.\n" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- KAMERA / GÖRÜNTÜ SEKME İÇERİĞİ -->
+    <LinearLayout
+        android:id="@+id/layoutCamera"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Çatı Kamera Yayını (IP / ESP32-CAM)"
+                    android:textStyle="bold"
+                    android:textColor="#0F172A"
+                    android:layout_marginBottom="6dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/etCameraUrl"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="http://192.168.1.50:8080/video"
+                        android:inputType="textUri"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnOpenCamera"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:backgroundTint="#1E1B7A"
+                        android:text="Görüntü Aç"
+                        android:textColor="#FFFFFF" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#0F172A">
+
+            <WebView
+                android:id="@+id/webCamera"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvCameraPlaceholder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:padding="20dp"
+                android:text="Henüz kamera bağlı değil.\nİleride ESP32-CAM veya IP kamera adresi girip 'Görüntü Aç' butonuna basarak çatıyı izleyebilirsin."
+                android:textColor="#CBD5E1"
+                android:textSize="14sp" />
+        </FrameLayout>
+
+        <!-- Kamera Altı Hızlı Kontrol -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnCamStart"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:backgroundTint="#16A34A"
+                android:text="Çatıyı Başlat"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnCamStop"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:backgroundTint="#DC2626"
+                android:text="Çatıyı Durdur"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
