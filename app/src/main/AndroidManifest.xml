@@ -11,7 +11,7 @@
         android:allowBackup="true"
         android:icon="@drawable/smartroof_logo"
         android:label="SmartRoof"
-        android:roundIcon="@drawable/smartroof_logor"
+        android:roundIcon="@drawable/smartroof_logo"
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
         android:theme="@style/Theme.Material3.Light.NoActionBar">
